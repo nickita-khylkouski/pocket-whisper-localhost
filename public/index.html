@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pocket Whisper Localhost</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Localhost Prototype</p>
+        <h1>Pocket Whisper</h1>
+        <p class="lede">
+          Browser mic in, Spanish stumble hints out. Manual trigger, pause trigger, repetition trigger.
+        </p>
+      </section>
+
+      <section class="panel controls">
+        <div class="control-row">
+          <label for="lang">Language</label>
+          <select id="lang">
+            <option value="es-ES" selected>Spanish (Spain)</option>
+            <option value="es-MX">Spanish (Mexico)</option>
+            <option value="en-US">English</option>
+          </select>
+        </div>
+        <div class="control-row">
+          <label for="pauseMs">Pause Trigger</label>
+          <input id="pauseMs" type="range" min="500" max="2000" value="900" step="50" />
+          <output id="pauseMsValue">900ms</output>
+        </div>
+        <div class="control-row">
+          <label for="inputDevice">Microphone</label>
+          <select id="inputDevice">
+            <option value="">System default</option>
+          </select>
+          <button id="refreshDevicesBtn" type="button">Refresh Devices</button>
+        </div>
+        <div class="button-row">
+          <button id="startBtn" class="primary">Start Listening</button>
+          <button id="stopBtn" disabled>Stop</button>
+          <button id="manualBtn" disabled>Hint Now</button>
+          <button id="speakBtn" disabled>Replay Hint</button>
+        </div>
+        <p class="meta" id="status">Connecting to localhost…</p>
+        <p class="meta" id="diagnostics">Speech API diagnostics will appear here.</p>
+        <div class="control-row manual-box">
+          <label for="manualTranscript">Manual Transcript</label>
+          <input id="manualTranscript" type="text" placeholder="hola me llamo nikita y en realidad me llamo" />
+          <button id="manualTranscriptBtn">Use Text</button>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <h2>Transcript</h2>
+          <p id="interimTranscript" class="interim">…</p>
+          <p id="finalTranscript" class="final">No speech yet.</p>
+        </article>
+
+        <article class="panel">
+          <h2>Hint</h2>
+          <p id="hintText" class="hint">Waiting for a trigger.</p>
+          <dl class="facts">
+            <div>
+              <dt>Reason</dt>
+              <dd id="hintReason">-</dd>
+            </div>
+            <div>
+              <dt>Mode</dt>
+              <dd id="hintMode">-</dd>
+            </div>
+            <div>
+              <dt>Confidence</dt>
+              <dd id="hintConfidence">-</dd>
+            </div>
+          </dl>
+        </article>
+      </section>
+
+      <section class="panel">
+        <h2>Event Log</h2>
+        <ul id="events" class="events"></ul>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
